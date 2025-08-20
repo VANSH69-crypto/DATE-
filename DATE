@@ -1,0 +1,46 @@
+npm create vite@latest date-planner -- --template react
+cd date-planner
+npm install
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+export default {
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  theme: { extend: {} },
+  plugins: [],
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+npm install framer-motion lucide-react
+git init
+git add -A
+git commit -m "Initial commit: Date Planner app"
+git branch -M main
+git remote add origin https://github.com/<your-username>/<your-repo-name>.git
+git push -u origin main
+npm install -D gh-pages
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+  // yaha apne repo ka naam dalna:
+  base: '/<your-repo-name>/',
+})
+{
+  "name": "date-planner",
+  "version": "0.0.0",
+  "private": true,
+  "homepage": "https://<your-username>.github.io/<your-repo-name>",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist"
+  }
+}
+npm run deploy
+git add -A
+git commit -m "Update: new feature"
+git push
